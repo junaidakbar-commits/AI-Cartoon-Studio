@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0f1221" />
+  <meta name="description" content="AI Cartoon Studio — mobile pe cartoon characters banao, style choose karo, save karo." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cartoon Studio" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <title>AI Cartoon Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✦</span>
+        <div>
+          <h1>AI Cartoon Studio</h1>
+          <p class="tagline">Mobile cartoon maker</p>
+        </div>
+      </div>
+      <button type="button" id="btn-install" class="btn ghost hide" aria-label="Install app">Install</button>
+    </header>
+
+    <main class="stage">
+      <section class="preview-card">
+        <canvas id="stage" width="720" height="900" role="img" aria-label="Cartoon preview"></canvas>
+        <div class="preview-actions">
+          <button type="button" id="btn-random" class="btn ghost">Random</button>
+          <button type="button" id="btn-download" class="btn primary">Download PNG</button>
+          <button type="button" id="btn-save" class="btn accent">Save</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="create" role="tab" aria-selected="true">Create</button>
+          <button type="button" class="tab" data-tab="style" role="tab" aria-selected="false">Style</button>
+          <button type="button" class="tab" data-tab="prompt" role="tab" aria-selected="false">AI Prompt</button>
+          <button type="button" class="tab" data-tab="gallery" role="tab" aria-selected="false">Gallery</button>
+        </div>
+
+        <div class="tab-panels">
+          <div class="tab-panel active" id="panel-create" role="tabpanel">
+            <label class="field">
+              <span>Name</span>
+              <input id="char-name" type="text" maxlength="24" placeholder="e.g. Luna" value="Luna" />
+            </label>
+
+            <div class="section-title">Face</div>
+            <div class="chip-row" id="opt-face"></div>
+
+            <div class="section-title">Hair</div>
+            <div class="chip-row" id="opt-hair"></div>
+
+            <div class="section-title">Eyes</div>
+            <div class="chip-row" id="opt-eyes"></div>
+
+            <div class="section-title">Outfit</div>
+            <div class="chip-row" id="opt-outfit"></div>
+
+            <div class="section-title">Mood</div>
+            <div class="chip-row" id="opt-mood"></div>
+
+            <div class="section-title">Background</div>
+            <div class="chip-row" id="opt-bg"></div>
+
+            <div class="section-title">Skin</div>
+            <div class="chip-row colors" id="opt-skin"></div>
+
+            <div class="section-title">Accent color</div>
+            <div class="chip-row colors" id="opt-accent"></div>
+          </div>
+
+          <div class="tab-panel" id="panel-style" role="tabpanel" hidden>
+            <p class="hint">Drawing style — preview instantly update hota hai.</p>
+            <div class="style-grid" id="opt-style"></div>
+          </div>
+
+          <div class="tab-panel" id="panel-prompt" role="tabpanel" hidden>
+            <p class="hint">
+              Ye prompt Grok / kisi AI image tool me paste karke real AI cartoon generate kar sakte ho.
+            </p>
+            <textarea id="ai-prompt" rows="8" readonly></textarea>
+            <div class="preview-actions">
+              <button type="button" id="btn-copy" class="btn primary">Copy prompt</button>
+              <button type="button" id="btn-regen-prompt" class="btn ghost">Refresh</button>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-gallery" role="tabpanel" hidden>
+            <p class="hint" id="gallery-empty">Abhi koi save nahi. Create karke <strong>Save</strong> dabao.</p>
+            <div class="gallery" id="gallery"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="toast" id="toast" hidden></p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
